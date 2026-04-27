@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文章详情 - 874521 的个人空间</title>
+    <link rel="stylesheet" href="/css/type.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vditor@3.10.6/dist/index.css" />
+    <style>
+        :root {
+            --bg: #0d1117;
+            --bg-card: #161b22;
+            --text: #c9d1d9;
+            --text-muted: #8b949e;
+            --border: #30363d;
+            --accent: #58a6ff;
+            --accent-hover: #388bfd;
+            --code-bg: #0d1117;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* 导航栏（完全复用首页的样式） */
+        .navbar {
+            position: sticky;
+            top: 0;
+            background: rgba(13, 17, 23, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+            padding: 1rem 2rem;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* 主内容容器（复用首页） */
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* 详情页主体 */
+        .article-detail {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+        }
+
+        .article-title {
+            font-size: clamp(2rem, 5vw, 3rem);
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .detail-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .detail-meta time,
+        .detail-meta .views {
+            white-space: nowrap;
+        }
+
+        .time-updated::before {
+            content: " • ";
+            color: var(--text-muted);
+            margin-right: 0.25rem;
+        }
+
+        .views::before {
+            content: "  ";
+            color: var(--text-muted);
+        }
+
+        .article-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text);
+        }
+
+        .article-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .article-content h1, .article-content h2, .article-content h3 {
+            color: var(--accent);
+            margin: 2rem 0 1rem;
+        }
+
+        .article-content pre {
+            background: var(--code-bg);
+            padding: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+
+        .article-content code {
+            background: rgba(88, 166, 255, 0.1);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            color: var(--accent);
+        }
+
+        /* 返回按钮 */
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 2rem;
+            padding: 0.6rem 1.2rem;
+            background: rgba(88, 166, 255, 0.1);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .back-btn:hover {
+            background: rgba(88, 166, 255, 0.2);
+            transform: translateX(-4px);
+        }
+
+        /* 页脚（复用首页） */
+        footer {
+            text-align: center;
+            padding: 3rem 1rem 2rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border);
+            margin-top: 4rem;
+        }
+
+        footer a {
+            color: var(--text-muted);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: var(--accent);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 3rem 0;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1rem;
+            }
+            .detail-meta {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- 导航（完全复用首页） -->
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="/" class="logo">874521</a>
+        <div class="nav-links">
+            <a href="/list">首页</a>
+            <a href="#" id="editArticleBtn">编辑</a>
+            <a href="#">归档</a>
+            <a href="#">关于</a>
+        </div>
+    </div>
+</nav>
+
+<!-- 主内容 -->
+<div class="container">
+    <a href="/list" class="back-btn">← 返回首页</a>
+<!-- href="javascript:void(0);强制切断默认的get请求 -->
+    <a id="delete-btn" class="delete-btn" href="javascript:void(0);">删除</a>
+    <div id="article-detail" class="article-detail">
+        <div class="loading">正在加載文章...</div>
+
+<!--        <h1 class="article-title">Spring Boot学习心得</h1>-->
+<!--        <div class="detail-meta">-->
+<!--            <time datetime="2026-01-01">创建于 2026年1月1日</time>-->
+<!--            <time datetime="2026-01-05" class="time-updated">更新于 2026年1月5日</time>-->
+<!--            <span class="views">• 浏览 128 次</span>-->
+<!--        </div>-->
+
+<!--        <div class="article-content">-->
+<!--            <p>今天终于把 Spring Boot 项目跑通了！从一开始的依赖冲突到最后的热部署成功，整个过程充满了成就感。</p>-->
+<!--            <p>最让我印象深刻的是 MyBatis-Plus 的自动填充功能，只需要配置一个 MetaObjectHandler，就能让 createTime 和 updateTime 自动维护，省去了很多重复代码。</p>-->
+<!--            <pre><code class="language-java">-->
+<!--// 示例：自动填充时间戳-->
+<!--@Component-->
+<!--public class MyMetaObjectHandler implements MetaObjectHandler {-->
+<!--    @Override-->
+<!--    public void insertFill(MetaObject metaObject) {-->
+<!--        this.strictInsertFill(metaObject, "createTime", Long.class, System.currentTimeMillis());-->
+<!--    }-->
+<!--}-->
+<!--            </code></pre>-->
+<!--            <p>接下来打算继续优化权限模块和日志系统，争取让这个小项目变得更完整。</p>-->
+<!--        </div>-->
+
+
+
+    </div>
+</div>
+
+<!-- 页脚（复用首页） -->
+<footer>
+    <p>© 2026 874521 · Built with pure HTML/CSS/JS</p>
+    <p>
+        <a href="https://github.com/" target="_blank">GitHub</a> ·
+        <a href="https://x.com/MrLi03964278" target="_blank">X</a> ·
+        <a href="#">RSS</a>
+    </p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/vditor@3.10.6/dist/index.min.js"></script>
+<script type="module" src="/js/detail.js"></script>
+<script>
+    // const id = window.location.pathname.split("/").pop();
+    //
+    // fetch(`/api/articles/${id}`, {
+    //     method:'GET'
+    // })
+    // .then(response => {
+    //     console.log('詳情請求狀態:', response.status);
+    //     if(!response.ok){
+    //         throw new Error('网络响应失败: ' + response.status);
+    //     }
+    //     return response.json()
+    // })
+    // .then(data =>{
+    //     console.log('詳情數據:', data);  // 先打印看結構
+    //
+    //     /**
+    //      * 先拿到容器然后对着这个容器(div)进行操作
+    //      * @type {HTMLElement}
+    //      */
+    //     const list = document.getElementById('article-detail');
+    //     if (!list){
+    //         console.error('找不到 id="article-detail" 的容器');
+    //         return;
+    //     }
+    //
+    //     const article = data.data || data;
+    //     if(!article || !article.id){
+    //         list.innerHTML = '<p>Is nothing here</p>';
+    //         return;
+    //     }
+    //     const showUpdate = article.updateTime && article.updateTime !== article.createTime;
+    //
+    //     list.innerHTML = `
+    //         <h1 class="article-title">${article.title || 'No Title'}</h1>
+    //         <div class="detail-meta">
+    //             <time datetime="${article.createTime}">Creat at ${formatTimestamp(article.createTime) || 'none'}</time>
+    //             ${showUpdate ?`
+    //             <time datetime="${article.updateTime}" class="time-updated">
+    //                Update at ${formatTimestamp(article.updateTime)}</time>
+    //             ` : ''}
+    //             <span class="views">
+    //                 • Views ${article.views ? (article.views >= 1000 ? (article.views / 1000).toFixed(1) + 'k' : article.views) : 0}
+    //             </span>
+    //         </div>
+    //
+    //         <div class="article-content">
+    //             ${article.content ||'<p>暫無內容</p>'}
+    //         </div>
+    //     `
+    // })
+</script>
+</body>
+</html>

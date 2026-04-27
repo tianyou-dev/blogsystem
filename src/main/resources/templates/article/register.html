@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注册 - 874521 的个人空间</title>
+    <link rel="stylesheet" href="/css/type.css">
+</head>
+<body>
+
+<!-- 导航栏 -->
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="/" class="logo">874521</a>
+        <div class="nav-links">
+            <a href="/login">登录</a>
+        </div>
+    </div>
+</nav>
+
+<!-- 主内容：居中注册卡片 -->
+<div class="container">
+    <div class="auth-card">
+        <h2 class="auth-title">注册账号</h2>
+
+        <form class="auth-form">
+            <div class="form-group">
+                <label for="username" class="form-label">用户名</label>
+                <!-- 当点击“注册”按钮提交表单时，浏览器会把表单里的数据打包成“键值对”发给后端。所以要加name=""标识让后端能接到数据 -->
+                <input type="text" id="username" name="userName" class="form-input" placeholder="请输入用户名" required />
+            </div>
+
+            <div class="form-group">
+                <label for="email" class="form-label">邮箱</label>
+                <input type="email" id="email" name="email" class="form-input" placeholder="请输入邮箱地址" required />
+            </div>
+
+            <div class="form-group">
+                <label for="password" class="form-label">密码</label>
+                <input type="password" id="password" name="password" class="form-input" placeholder="请输入密码" required />
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword" class="form-label">确认密码</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" class="form-input" placeholder="请再次输入密码" required />
+            </div>
+
+            <button type="submit" class="auth-btn">注册</button>
+        </form>
+        <p id="registerHint" style="margin-top: 0.75rem; text-align: center;"></p>
+
+        <div class="auth-footer">
+            <a href="/login" class="auth-link">已有账号？立即登录</a>
+        </div>
+    </div>
+</div>
+
+<!-- 页脚 -->
+<footer>
+    <p>© 2026 874521 · Built with pure HTML/CSS/JS</p>
+    <p>
+        <a href="https://github.com/" target="_blank">GitHub</a> ·
+        <a href="https://x.com/MrLi03964278" target="_blank">X</a> ·
+        <a href="#">RSS</a>
+    </p>
+</footer>
+
+<script type="module" src="/js/register.js"></script>
+</body>
+</html>

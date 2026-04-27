@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>搜索</title>
+    <style>
+        .result-item{border-bottom: 1px solid #eee; padding: 10px 0;}
+        .keyword-highlight { color: red; font-weight: bold; }
+        body {font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; line-height: 1.6;}
+        .meta {color: #666; font-size: 0.9em;}
+
+        .article-meta {
+            color: #888; /* 灰色字体 */
+            margin: 8px 0; /* 上下留点间距 */
+        }
+        .article-meta small {
+            margin-right: 10px; /* 每个小项之间拉开一点距离 */
+        }
+    </style>
+</head>
+<body style="background-color: #0d1117; color: #c9d1d9; padding: 20px; font-family: Arial, sans-serif;">
+
+    <div style="margin-bottom: 20px">
+        <form th:action="@{/articles/search}" method="get">
+            <input type="text" name="keyword"
+                   th:value="${keyword}"
+                   placeholder="换个词试试...">
+            <button type="submit">🔍 再次搜索</button>
+            <a th:href="@{/articles/list}">返回全部文章</a>
+        </form>
+    </div>
+
+    <hr>
+
+    <h3>关于"<span th:text="${keyword}" class="keyword-highlight">关键字</span>"的搜索结果是:</h3>
+
+    <div th:if="${not #lists.isEmpty(articles)}">
+        <div th:each="article : ${articles}" class="result-item">
+            <a th:href="@{'/articles/detail/' + ${article.id}}">
+                <h4 th:text="${article.title}">文章标题</h4>
+            </a>
+
+            <p th:text="${#strings.abbreviate(article.summary, 100)}">内容摘要...</p>
+
+            <div class="article-meta">
+                <small>发布时间：<span th:text="${#temporals.format(article.createTime, 'yyyy-MM-dd HH:mm')}"></span></small>
+                <small> | 修改时间：<span th:text="${#temporals.format(article.updateTime, 'yyyy-MM-dd HH:mm')}"></span></small>
+                <small> | 阅读量: <span th:text="${article.views}">0</span></small>
+            </div>
+
+        </div>
+    </div>
+
+    <div th:if="${#lists.isEmpty(articles)}" style="color: gray; margin-top: 50px; text-align: center;">
+        <p>抱歉，没有找到匹配的内容 ╮(╯▽╰)╭</p>
+        <p>建议缩短关键词或者尝试其他词汇。</p>
+    </div>
+</body>
+</html>

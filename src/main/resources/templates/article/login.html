@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 - 874521 的个人空间</title>
+    <link rel="stylesheet" href="/css/type.css">
+    <style>
+    /* 认证卡片（登录/注册共用） */
+    .auth-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2.5rem;
+    max-width: 420px;
+    margin: 4rem auto;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    }
+
+    .auth-title {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+    color: var(--text);
+    }
+
+    .auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    }
+
+    .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    }
+
+    .form-label {
+    font-weight: 500;
+    color: var(--text-muted);
+    }
+
+    .form-input {
+    padding: 0.8rem 1rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+    }
+
+    .form-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(88,166,255,0.2);
+    }
+
+    .auth-btn {
+    padding: 0.9rem;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    }
+
+    .auth-btn:hover {
+    background: var(--accent-hover);
+    }
+
+    .auth-footer {
+    text-align: center;
+    margin-top: 1.5rem;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    }
+
+    .auth-link {
+    color: var(--accent);
+    text-decoration: none;
+    }
+
+    .auth-link:hover {
+    text-decoration: underline;
+    }
+
+    .forgot-link {
+    margin-left: 1rem;
+    }
+    </style>
+</head>
+<body>
+
+<!-- 导航栏（复用首页风格） -->
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="/" class="logo">874521</a>
+        <div class="nav-links">
+            <a href="/list">首页</a>
+            <a href="/register">注册</a>
+        </div>
+    </div>
+</nav>
+
+<!-- 主内容：居中登录卡片 -->
+<div class="container">
+    <div class="auth-card">
+        <h2 class="auth-title">登录</h2>
+
+        <!-- Spring Security 的 formLogin 需要表单提交到指定的路径 -->
+        <form class="auth-form" action="/api/login" method="post">
+            <div class="form-group">
+                <label for="username" class="form-label">用户名或邮箱</label>
+                <!-- formLogin 认的是 name="username"、name="password" 需要额外加上name="username" -->
+                <input type="text" id="username" name="username" class="form-input" placeholder="请输入用户名或邮箱" required />
+            </div>
+
+            <div class="form-group">
+                <label for="password" class="form-label">密码</label>
+                <input type="password" id="password" name="password" class="form-input" placeholder="请输入密码" required />
+            </div>
+
+            <button type="submit" class="auth-btn">登录</button>
+        </form>
+
+        <div class="auth-footer">
+            <a href="/register" class="auth-link">没有账号？立即注册</a>
+            <a href="/forgot-password" class="auth-link forgot-link">忘记密码？</a>
+        </div>
+    </div>
+</div>
+
+<!-- 页脚（复用首页） -->
+<footer>
+    <p>© 2026 874521 · Built with pure HTML/CSS/JS</p>
+    <p>
+        <a href="https://github.com/" target="_blank">GitHub</a> ·
+        <a href="https://x.com/MrLi03964278" target="_blank">X</a> ·
+        <a href="#">RSS</a>
+    </p>
+</footer>
+
+</body>
+</html>
+
+
+
+
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <meta name="viewport" content="width=device-width, initial-scale=1.0">-->
+<!--    <title>注册 - 874521 的个人空间</title>-->
+<!--    <link rel="stylesheet" href="/css/type.css">-->
+<!--</head>-->
+<!--<body>-->
+
+<!--&lt;!&ndash; 导航栏 &ndash;&gt;-->
+<!--<nav class="navbar">-->
+<!--    <div class="nav-container">-->
+<!--        <a href="/" class="logo">874521</a>-->
+<!--        <div class="nav-links">-->
+<!--            <a href="/login">登录</a>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</nav>-->
+
+<!--&lt;!&ndash; 主内容：居中注册卡片 &ndash;&gt;-->
+<!--<div class="container">-->
+<!--    <div class="auth-card">-->
+<!--        <h2 class="auth-title">注册账号</h2>-->
+
+<!--        <form class="auth-form">-->
+<!--            <div class="form-group">-->
+<!--                <label for="username" class="form-label">用户名</label>-->
+<!--                <input type="text" id="username" class="form-input" placeholder="请输入用户名" required />-->
+<!--            </div>-->
+
+<!--            <div class="form-group">-->
+<!--                <label for="email" class="form-label">邮箱</label>-->
+<!--                <input type="email" id="email" class="form-input" placeholder="请输入邮箱地址" required />-->
+<!--            </div>-->
+
+<!--            <div class="form-group">-->
+<!--                <label for="password" class="form-label">密码</label>-->
+<!--                <input type="password" id="password" class="form-input" placeholder="请输入密码" required />-->
+<!--            </div>-->
+
+<!--            <div class="form-group">-->
+<!--                <label for="confirmPassword" class="form-label">确认密码</label>-->
+<!--                <input type="password" id="confirmPassword" class="form-input" placeholder="请再次输入密码" required />-->
+<!--            </div>-->
+
+<!--            <button type="submit" class="auth-btn">注册</button>-->
+<!--        </form>-->
+
+<!--        <div class="auth-footer">-->
+<!--            <a href="/login" class="auth-link">已有账号？立即登录</a>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</div>-->
+
+<!-- 页脚
+<footer>
+    <p>© 2026 874521 · Built with pure HTML/CSS/JS</p>
+    <p>
+        <a href="https://github.com/" target="_blank">GitHub</a> ·
+        <a href="https://x.com/MrLi03964278" target="_blank">X</a> ·
+        <a href="#">RSS</a>
+    </p>
+</footer>
+
+</body>
+</html>
+-->
