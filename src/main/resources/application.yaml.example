@@ -26,10 +26,6 @@ spring:
     type: redis
     redis:
       time-to-live: 24h
-    # redis:
-      # 注意：默认 namespace 就是 spring:session
-      # 如果没有特殊需求（比如一台 Redis 存多个项目的 Session），可以不写
-      # namespace: spring:session:sessions
 
   application:
     name: youblogsystem
